@@ -53,9 +53,9 @@ export const Header: React.FC<HeaderProps> = ({ mode, onModeChange }) => {
           >
             <Images className="h-4 w-4" />
             Compare 3 Photos
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800">
-              Bonus
-            </span>
+            {/* <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800">
+              New
+            </span> */}
           </button>
         </div>
 

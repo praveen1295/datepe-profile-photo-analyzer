@@ -1,12 +1,9 @@
-/**
- * Bonus Feature: 3-Photo Likeability Ranker
- * -----------------------------------------
- * Evaluates 3 uploaded photos of the same user separately (using the exact same
- * rubric), orders them most-likeable first, and explains the comparative ranking.
- * Strictly NO face recognition or identity verification — photos are treated as
- * belonging to the same user as given.
- */
+
+// Feature: 3-Photo Likeability Ranker
+
 export function rankThreePhotos(reports) {
+  console.log(JSON.stringify("reports==================>>>>>", reports));
+
   const indexed = reports.map((report, idx) => ({
     originalIndex: idx + 1,
     ...report,
@@ -14,10 +11,14 @@ export function rankThreePhotos(reports) {
 
   // Sort highest numeric score first; tie-break by faceVisibility, then lightingAndClarity
   const ranked = [...indexed].sort((a, b) => {
-    if (b.rating.score !== a.rating.score) return b.rating.score - a.rating.score;
-    const faceDiff = b.signals.faceVisibility.score - a.signals.faceVisibility.score;
+    if (b.rating.score !== a.rating.score)
+      return b.rating.score - a.rating.score;
+    const faceDiff =
+      b.signals.faceVisibility.score - a.signals.faceVisibility.score;
     if (faceDiff !== 0) return faceDiff;
-    return b.signals.lightingAndClarity.score - a.signals.lightingAndClarity.score;
+    return (
+      b.signals.lightingAndClarity.score - a.signals.lightingAndClarity.score
+    );
   });
 
   const best = ranked[0];
@@ -31,7 +32,9 @@ export function rankThreePhotos(reports) {
 
     if (rank === 1) {
       badge = "Best Primary Photo (#1)";
-      const leadMargin = Number((best.rating.score - second.rating.score).toFixed(1));
+      const leadMargin = Number(
+        (best.rating.score - second.rating.score).toFixed(1),
+      );
       const strongestDim = getTopSignal(best.signals);
       comparisonNote =
         leadMargin > 0
@@ -39,16 +42,20 @@ export function rankThreePhotos(reports) {
           : `Tied on overall score with #2, but wins the #1 tie-breaker on clearer face visibility and technical sharpness.`;
     } else if (rank === 2) {
       badge = "Strong Secondary Photo (#2)";
-      const gapToFirst = Number((best.rating.score - second.rating.score).toFixed(1));
+      const gapToFirst = Number(
+        (best.rating.score - second.rating.score).toFixed(1),
+      );
       const weakestDim = getLowestSignal(second.signals);
       comparisonNote = `Trails #1 by ${gapToFirst} points, primarily due to ${weakestDim.label.toLowerCase()} (${weakestDim.score}/10). Works well as a supporting profile photo.`;
     } else {
       badge = "Lowest Priority (#3)";
-      const gapToFirst = Number((best.rating.score - third.rating.score).toFixed(1));
+      const gapToFirst = Number(
+        (best.rating.score - third.rating.score).toFixed(1),
+      );
       const weakestDim = getLowestSignal(third.signals);
       comparisonNote = `Ranks third (${gapToFirst} points behind #1) because ${weakestDim.label.toLowerCase()} (${weakestDim.score}/10) holds back first-impression impact.`;
     }
-
+    
     return {
       rank,
       badge,
@@ -56,6 +63,8 @@ export function rankThreePhotos(reports) {
       ...item,
     };
   });
+  
+  console.log("rankedWithLabels=====================>>>>>", rankedWithLabels);
 
   const overallSummary = `Photo ${best.originalIndex} ("${best.fileName}") is your strongest primary DatePe photo at ${best.rating.label} (${best.rating.score}), followed by Photo ${second.originalIndex} at ${second.rating.label} (${second.rating.score}) and Photo ${third.originalIndex} at ${third.rating.label} (${third.rating.score}). All 3 photos were treated as yours as provided—no face recognition or identity matching was performed.`;
 

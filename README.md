@@ -9,7 +9,7 @@ Full-stack **Profile Photo Analyzer** built for the DatePe Frontend Engineer Ass
    - **Why That Rating** — explains strengths, weaknesses, and any rule caps applied.
    - **Actionable Improvement Plan** — prioritized steps with estimated score lift.
    - **Print / Save Sample Report** button for clean PDF/sample report export.
-2. **Bonus: 3-Photo Compare & Rank (`POST /api/analyze-batch`)**
+2. **3-Photo Compare & Rank (`POST /api/analyze-batch`)**
    - Upload 3 photos of yourself, rates each separately out of 10, orders them most-likeable first (`#1`, `#2`, `#3`), and explains why `#1` beats `#2` and `#3`.
    - Zero face recognition or identity claims.
 3. **Hybrid Deterministic CV + Optional Vision AI Architecture**

@@ -42,6 +42,7 @@ export async function extractImageMetrics(buffer) {
   let clippedHighlights = 0;
   let clippedShadows = 0;
 
+  // Lighting + Filter check for every pixel
   for (let i = 0, p = 0; i < pixelCount; i++, p += 3) {
     const r = rgbData[p];
     const g = rgbData[p + 1];

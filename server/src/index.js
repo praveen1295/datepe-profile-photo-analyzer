@@ -65,7 +65,7 @@ app.post("/api/analyze", upload.single("photo"), async (req, res) => {
   }
 });
 
-// Bonus Task: Analyze & rank 3 photos of the same user (no face recognition)
+// Task: Analyze & rank 3 photos of the same user (no face recognition)
 app.post("/api/analyze-batch", upload.array("photos", 3), async (req, res) => {
   try {
     const files = req.files || [];

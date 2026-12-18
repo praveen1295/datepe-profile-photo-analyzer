@@ -28,7 +28,7 @@ export const BatchReportView: React.FC<BatchReportViewProps> = ({
             </div>
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-datepe-600">
-                Bonus 3-Photo Ranking
+                3-Photo Ranking
               </span>
               <h2 className="text-xl font-bold text-slate-900">
                 Ordered Most Likeable First

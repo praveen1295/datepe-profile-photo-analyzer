@@ -16,7 +16,7 @@ export default function App() {
   const [singlePreview, setSinglePreview] = useState<string | null>(null);
   const [singleReport, setSingleReport] = useState<PhotoAnalysisReport | null>(null);
 
-  // Bonus 3-photo state
+  // 3-photo state
   const [batchFiles, setBatchFiles] = useState<Array<File | null>>([null, null, null]);
   const [batchPreviews, setBatchPreviews] = useState<Array<string | null>>([null, null, null]);
   const [batchReport, setBatchReport] = useState<BatchComparisonReport | null>(null);
